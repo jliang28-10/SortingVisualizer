@@ -70,15 +70,13 @@ public class QuickSort implements SortAlgorithm {
     // Both fingers must STOP on an item equal to the pivot (that's what keeps quicksort fast).
     private int partition(SortArray arr, int lo, int hi) {
         Item pivot = arr.get(lo);
-        int i= lo+1;
-        int j=hi;
+        int i= lo;
+        int j=hi+1;
         Boolean idk= true;
         while(idk){
 
-            while(i<hi&&arr.less(i, lo))
-                i++;
-            while(j>lo &&arr.less(lo, j))
-                j--;
+            while(i<hi&&arr.less(++i, lo))
+            while(j>lo &&arr.less(lo, --j))
             if(i>=j)
                 idk=false;
             else{
